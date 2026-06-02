@@ -4,6 +4,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
 using VHBurguer.Applications.Autenticacao;
+using VHBurguer.Applications.ContentSafety;
 using VHBurguer.Applications.Services;
 using VHBurguer.Contexts;
 using VHBurguer.Interfaces;
@@ -69,6 +70,8 @@ builder.Services.AddScoped<LogAlteracaoProdutoService>();
 // JWT
 builder.Services.AddScoped<GeradorTokenJwt>();
 builder.Services.AddScoped<AutenticacaoService>();
+
+builder.Services.AddScoped<IContentSafetyRepository, ContentSafetyService>();
 
 
 // Configura o sistema de autenticação da aplicação.
